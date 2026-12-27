@@ -1,0 +1,6 @@
+services:
+  pulseglass:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pulseglass:dev

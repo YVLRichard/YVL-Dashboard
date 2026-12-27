@@ -1,5 +1,5 @@
 # Stage 1: Build React + Vite + Tailwind frontend
-FROM node:22.12-alpine AS frontend-builder
+FROM --platform=$BUILDPLATFORM node:22.12-alpine AS frontend-builder
 WORKDIR /src/web
 
 COPY web/package.json ./
@@ -9,7 +9,9 @@ COPY web/ ./
 RUN npm run build
 
 # Stage 2: Build Go backend with embedded frontend (CGO-free SQLite)
-FROM golang:alpine AS backend-builder
+FROM --platform=$BUILDPLATFORM golang:alpine AS backend-builder
+ARG TARGETOS
+ARG TARGETARCH
 WORKDIR /src
 
 RUN apk add --no-cache git ca-certificates
@@ -20,7 +22,7 @@ COPY cmd/ ./cmd/
 COPY internal/ ./internal/
 COPY --from=frontend-builder /src/web/dist ./web/dist
 
-RUN GOTOOLCHAIN=auto go mod tidy && CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/pulseglass ./cmd/server
+RUN GOTOOLCHAIN=auto go mod tidy && CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -ldflags="-s -w" -o /out/pulseglass ./cmd/server
 
 # Stage 3: Minimal production image (non-root)
 FROM alpine:3.20

@@ -15,10 +15,7 @@ services:
       - internal
 
   pulseglass:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: pulseglass:latest
+    image: ghcr.io/yvlrichard/yvl-dashboard:latest
     container_name: pulseglass
     restart: unless-stopped
     depends_on:

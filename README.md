@@ -4,15 +4,22 @@
 
 ## Installation rapide (Docker Compose)
 
-1. Copiez le fichier d'environnement :
+1. Téléchargez `docker-compose.yml` (et optionnellement `.env.example` renommé en `.env`) :
    ```bash
-   cp .env.example .env
+   curl -O https://raw.githubusercontent.com/YVLRichard/YVL-Dashboard/main/docker-compose.yml
    ```
-2. Lancez la construction et le démarrage :
+2. Démarrez PulseGlass :
    ```bash
-   docker compose up -d --build
+   docker compose up -d
    ```
 3. Ouvrez `http://<IP_DU_SERVEUR>:8080` dans votre navigateur et créez votre compte administrateur.
+
+### Build local (développement)
+
+Si vous avez cloné le dépôt et souhaitez construire l'image localement :
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+```
 
 ## Déploiement derrière un Reverse Proxy (Traefik / Nginx Proxy Manager / Caddy)
 
@@ -38,7 +45,7 @@
      -v /var/run/docker.sock:/var/run/docker.sock:ro \
      -e HOST_PROC=/host/proc \
      -e HOST_SYS=/host/sys \
-     pulseglass:latest \
+     ghcr.io/yvlrichard/yvl-dashboard:latest \
      --mode=agent \
      --hub=https://monitor.example.com \
      --token=<VOTRE_TOKEN> \

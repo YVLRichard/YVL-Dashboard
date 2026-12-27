@@ -1271,7 +1271,7 @@ export const SettingsPage: React.FC = () => {
               <button
                 onClick={() => {
                   void navigator.clipboard.writeText(
-                    `docker run -d --name pulseglass-agent --restart unless-stopped --pid=host -v /proc:/host/proc:ro -v /sys:/host/sys:ro -v /var/run/docker.sock:/var/run/docker.sock:ro -e HOST_PROC=/host/proc -e HOST_SYS=/host/sys pulseglass:latest --mode=agent --hub=${hubOrigin} --token=${createdToken.token} --name=${createdToken.name}`,
+                    `docker run -d --name pulseglass-agent --restart unless-stopped --pid=host -v /proc:/host/proc:ro -v /sys:/host/sys:ro -v /var/run/docker.sock:/var/run/docker.sock:ro -e HOST_PROC=/host/proc -e HOST_SYS=/host/sys ghcr.io/yvlrichard/yvl-dashboard:latest --mode=agent --hub=${hubOrigin} --token=${createdToken.token} --name=${createdToken.name}`,
                   );
                   notify('Commande Docker copiée dans le presse-papiers !');
                 }}
