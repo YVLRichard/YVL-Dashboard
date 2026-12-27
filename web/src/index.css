@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --card-bg-rgb: 15, 23, 42;
+  --card-blur: 18px;
+  --card-opacity: 0.52;
+  --accent-color: #22d3ee;
+  --accent-glow: rgba(34, 211, 238, 0.25);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-card {
+  background: rgba(var(--card-bg-rgb), var(--card-opacity));
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.widget-container {
+  container-type: size;
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.glass-input {
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.react-grid-item.react-grid-placeholder {
+  background: var(--accent-glow) !important;
+  border: 1px dashed var(--accent-color) !important;
+  border-radius: 1rem !important;
+  opacity: 0.6 !important;
+}
+
+.react-resizable-handle {
+  z-index: 20;
+}
+
+.react-resizable-handle::after {
+  border-right: 2px solid rgba(34, 211, 238, 0.7) !important;
+  border-bottom: 2px solid rgba(34, 211, 238, 0.7) !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.react-grid-item.react-draggable-dragging {
+  z-index: 40;
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   OBSIDIAN GLASS — Modern Dark Translucent Theme
+   Inspired by Linear / Raycast / macOS Sequoia smoked-glass aesthetics
+   ========================================================================== */
+[data-theme='obsidian'] body {
+  background-color: #07080b;
+  color: #e6e8ee;
+}
+
+[data-theme='obsidian'] .glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 26, 34, calc(var(--card-opacity) * 0.92)) 0%,
+    rgba(11, 12, 17, calc(var(--card-opacity) * 1.08)) 100%
+  );
+  backdrop-filter: blur(calc(var(--card-blur) + 4px)) saturate(165%);
+  -webkit-backdrop-filter: blur(calc(var(--card-blur) + 4px)) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    0 18px 44px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.095),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+[data-theme='obsidian'] .glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.145);
+  box-shadow:
+    0 22px 50px -14px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='obsidian'] .glass-input {
+  background: rgba(8, 9, 13, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  color: #f4f6fa;
+}
+
+[data-theme='obsidian'] .glass-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* Harmonized editorial palette for counters, badges & metrics */
+[data-theme='obsidian'] .text-cyan-200 {
+  color: #dbeafe;
+}
+[data-theme='obsidian'] .text-cyan-300 {
+  color: #93c5fd;
+}
+[data-theme='obsidian'] .text-cyan-400 {
+  color: #818cf8;
+}
+[data-theme='obsidian'] .text-fuchsia-300,
+[data-theme='obsidian'] .text-fuchsia-400 {
+  color: #c4b5fd;
+}
+[data-theme='obsidian'] .text-emerald-300 {
+  color: #6ee7b7;
+}
+[data-theme='obsidian'] .text-amber-300 {
+  color: #fcd34d;
+}
+[data-theme='obsidian'] .bg-cyan-500\/20 {
+  background-color: rgba(129, 140, 248, 0.16);
+}
+[data-theme='obsidian'] .bg-cyan-500\/15 {
+  background-color: rgba(129, 140, 248, 0.12);
+}
+[data-theme='obsidian'] .border-cyan-400\/40,
+[data-theme='obsidian'] .border-cyan-400\/50,
+[data-theme='obsidian'] .border-cyan-500\/30 {
+  border-color: rgba(148, 163, 255, 0.34);
+}
+[data-theme='obsidian'] .bg-white\/\[0\.03\] {
+  background-color: rgba(255, 255, 255, 0.024);
+}
+
+/* Subtle architectural grid for Obsidian background */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 35%, transparent 100%);
+}
+
+/* ==========================================================================
+   PORTRAIT (1440x2560 QHD / 1080x1920 FHD) — Full-Viewport Vertical Wallboard
+   ========================================================================== */
+[data-orientation='portrait'] .react-grid-layout .glass-card {
+  padding: 0.85rem 1rem;
+}
+
+[data-orientation='portrait'] .react-grid-layout .glass-card > .mb-3\.5 {
+  margin-bottom: 0.65rem;
+}
+
+/* ==========================================================================
+   READY-TO-USE THEMES (OLED, Catppuccin Mocha, Nord, Tokyo Night, Dracula)
+   ========================================================================== */
+[data-theme='oled'] {
+  --card-bg-rgb: 8, 8, 10;
+}
+[data-theme='oled'] body {
+  background-color: #000000;
+  color: #f8fafc;
+}
+[data-theme='oled'] .glass-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='catppuccin-mocha'] {
+  --card-bg-rgb: 30, 30, 46;
+}
+[data-theme='catppuccin-mocha'] body {
+  background-color: #11111b;
+  color: #cdd6f4;
+}
+[data-theme='catppuccin-mocha'] .glass-card {
+  border-color: rgba(203, 166, 247, 0.16);
+}
+[data-theme='catppuccin-mocha'] .glass-input {
+  background: rgba(24, 24, 37, 0.78);
+  border-color: rgba(203, 166, 247, 0.2);
+}
+
+[data-theme='nord'] {
+  --card-bg-rgb: 46, 52, 64;
+}
+[data-theme='nord'] body {
+  background-color: #242933;
+  color: #eceff4;
+}
+[data-theme='nord'] .glass-card {
+  border-color: rgba(136, 192, 208, 0.18);
+}
+[data-theme='nord'] .glass-input {
+  background: rgba(36, 41, 51, 0.78);
+  border-color: rgba(136, 192, 208, 0.22);
+}
+
+[data-theme='tokyo-night'] {
+  --card-bg-rgb: 26, 27, 38;
+}
+[data-theme='tokyo-night'] body {
+  background-color: #16161e;
+  color: #c0caf5;
+}
+[data-theme='tokyo-night'] .glass-card {
+  border-color: rgba(122, 162, 247, 0.18);
+}
+[data-theme='tokyo-night'] .glass-input {
+  background: rgba(22, 22, 30, 0.8);
+  border-color: rgba(122, 162, 247, 0.22);
+}
+
+[data-theme='dracula'] {
+  --card-bg-rgb: 40, 42, 54;
+}
+[data-theme='dracula'] body {
+  background-color: #1e1f29;
+  color: #f8f8f2;
+}
+[data-theme='dracula'] .glass-card {
+  border-color: rgba(189, 147, 249, 0.2);
+}
+[data-theme='dracula'] .glass-input {
+  background: rgba(30, 31, 41, 0.8);
+  border-color: rgba(189, 147, 249, 0.24);
+}

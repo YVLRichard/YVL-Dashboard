@@ -1,0 +1,65 @@
+services:
+  docker-socket-proxy:
+    image: tecnativa/docker-socket-proxy:0.3.0
+    container_name: pulseglass-docker-proxy
+    restart: unless-stopped
+    environment:
+      - CONTAINERS=1
+      - INFO=1
+      - POST=0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - internal
+
+  pulseglass:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pulseglass:latest
+    container_name: pulseglass
+    restart: unless-stopped
+    depends_on:
+      - docker-socket-proxy
+    pid: host
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      - MODE=hub
+      - NODE_NAME=${NODE_NAME:-Homelab-Main}
+      - DATA_DIR=/data
+      - LISTEN_ADDR=:8080
+      - JWT_SECRET=${JWT_SECRET:-}
+      - COOKIE_SECURE=${COOKIE_SECURE:-false}
+      - TRUST_PROXY=${TRUST_PROXY:-false}
+      - SSO_ENABLED=${SSO_ENABLED:-false}
+      - SSO_USER_HEADER=${SSO_USER_HEADER:-}
+      - SSO_GROUPS_HEADER=${SSO_GROUPS_HEADER:-}
+      - SSO_ADMIN_GROUP=${SSO_ADMIN_GROUP:-admin,admins,pulseglass-admin}
+      - SSO_DEFAULT_ROLE=${SSO_DEFAULT_ROLE:-viewer}
+      - AUTO_BACKUP_ENABLED=${AUTO_BACKUP_ENABLED:-true}
+      - AUTO_BACKUP_INTERVAL_HOURS=${AUTO_BACKUP_INTERVAL_HOURS:-24}
+      - AUTO_BACKUP_RETENTION=${AUTO_BACKUP_RETENTION:-7}
+      - COLLECT_INTERVAL_MS=${COLLECT_INTERVAL_MS:-2000}
+      - HISTORY_RETENTION_DAYS=${HISTORY_RETENTION_DAYS:-7}
+      - DOCKER_HOST=tcp://docker-socket-proxy:2375
+      - HOST_PROC=/host/proc
+      - HOST_SYS=/host/sys
+      - HOST_ETC=/host/etc
+      - TZ=${TZ:-Europe/Paris}
+    volumes:
+      - ./data:/data
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /etc/os-release:/host/etc/os-release:ro
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - default
+      - internal
+
+networks:
+  internal:
+    internal: true

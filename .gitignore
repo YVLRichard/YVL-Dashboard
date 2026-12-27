@@ -1,0 +1,26 @@
+# Secrets & environnement local
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Données runtime & sauvegardes SQLite
+data/
+*.db
+*.db-wal
+*.db-shm
+.jwt_secret
+
+# Builds & dépendances
+web/node_modules/
+web/dist/
+node_modules/
+dist/
+pulseglass
+*.exe
+
+# Logs & fichiers système
+*.log
+.DS_Store
+Thumbs.db
