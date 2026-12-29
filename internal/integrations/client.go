@@ -43,6 +43,7 @@ var (
 
 func NewManager() *Manager {
 	tr := &http.Transport{
+		ForceAttemptHTTP2: true,
 		TLSClientConfig:     &tls.Config{InsecureSkipVerify: true},
 		MaxIdleConns:        32,
 		MaxIdleConnsPerHost: 4,

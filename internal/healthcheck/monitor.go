@@ -46,6 +46,7 @@ func NewMonitor(db *storage.DB, alertEngine *alerts.Engine, onUpdate func([]mode
 		KeepAlive: 30 * time.Second,
 	}
 	transport := &http.Transport{
+		ForceAttemptHTTP2: true,
 		DialContext:           dnsCache.DialContext(dialer),
 		TLSClientConfig:       &tls.Config{InsecureSkipVerify: true}, // homelab self-signed certs
 		MaxIdleConns:          32,
